@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+  <div class="result-card">
+    <p class="eyebrow">Prediction Complete</p>
+    <h1>{{ disease }}</h1>
+    <div class="confidence-ring" style="--confidence: {{ confidence }}%;">
+      <span>{{ confidence }}%</span>
+      <small>confidence</small>
+    </div>
+    <div class="prediction-strength">{{ prediction_strength }}</div>
+    <p class="result-copy">This result is based on the selected symptoms. The confidence score reflects model certainty and should not be treated as a final diagnosis.</p>
+    <div class="medical-note">
+      This is a supportive prediction, not medical advice.
+    </div>
+
+    <div class="selected-panel">
+      <h2>Selected Symptoms</h2>
+      <div class="selected-symptoms">
+        {% for s in symptoms %}
+        <span class="selected-chip">{{ s }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="selected-panel top-predictions-panel">
+      <h2>Top 3 Possible Diseases</h2>
+      {% if top_predictions %}
+      <div class="top-predictions">
+        {% for item in top_predictions %}
+        <div class="top-prediction-card">
+          <strong>{{ item.disease }}</strong>
+          <span>{{ item.confidence }}%</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="top-predictions-empty">Top predictions could not be generated for this result.</p>
+      {% endif %}
+    </div>
+
+    <div class="hero-actions">
+      <a class="primary-link" href="/home">Predict Again</a>
+      <a class="secondary-link" href="/history">View History</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

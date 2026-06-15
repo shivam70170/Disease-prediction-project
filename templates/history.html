@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction History</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+  <div class="main-card">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Saved Results</p>
+        <h1>Prediction History</h1>
+      </div>
+      <div class="header-actions">
+        <a class="secondary-link" href="/home">Back to Predictor</a>
+        {% if records %}
+        <form method="POST" action="/clear-history" onsubmit="return confirm('Are you sure you want to clear all prediction history?');">
+          <button type="submit" class="danger-button">Clear History</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if records %}
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Symptoms</th>
+          <th>Disease</th>
+          <th>Confidence</th>
+          <th>Date</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+          <td>{{ r[0] }}</td>
+          <td>{{ r[1] }}</td>
+          <td>{{ r[2] }}%</td>
+          <td>{{ r[3] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h2>No predictions yet</h2>
+      <p>Your prediction history will appear here after the first result is saved.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+</body>
+</html>

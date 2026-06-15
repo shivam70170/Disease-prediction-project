@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disease Predictor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+  <div class="hero-card">
+    <p class="eyebrow">Health Support Tool</p>
+    <h1>Disease Predictor</h1>
+    <p class="hero-copy">Select symptoms by category. The system will suggest the most likely disease along with a confidence score.</p>
+    <div class="hero-actions">
+      <a class="secondary-link" href="/history">View Prediction History</a>
+    </div>
+  </div>
+
+  <div class="main-card">
+    <div class="section-header">
+      <div>
+        <h2>Select Symptoms</h2>
+        <p class="section-copy">Choose the symptoms that are currently visible in the patient.</p>
+      </div>
+    </div>
+
+    {% if error %}
+    <div class="alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/predict">
+      <div class="category-grid">
+        {% for section in symptom_sections %}
+        <section class="category-card">
+          <div class="category-head">
+            <h3>{{ section.title }}</h3>
+            <span class="category-count">{{ section.symptoms|length }} symptoms</span>
+          </div>
+          <div class="symptom-list">
+            {% for symptom in section.symptoms %}
+            <label class="symptom-chip">
+              <input type="checkbox" name="symptoms" value="{{ symptom.value }}">
+              <span>{{ symptom.label }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">Predict Disease</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
